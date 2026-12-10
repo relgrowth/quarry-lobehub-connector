@@ -1,0 +1,1041 @@
+{
+  "identifier": "thestoryshack-quarry",
+  "name": "Quarry — Fiction Writing & Worldbuilding",
+  "version": "3.4.0",
+  "author": "The Story Shack",
+  "authorUrl": "https://thestoryshack.com/",
+  "category": "productivity",
+  "description": "Bring your Quarry worlds into your assistant to review chapters, check story continuity, and develop characters, places, and lore.",
+  "homepage": "https://quarry.thestoryshack.com",
+  "cloudEndpoint": "https://mcp.quarry.thestoryshack.com/mcp",
+  "icon": "https://quarry.thestoryshack.com/icons/icon-512.png",
+  "tags": [
+    "fiction writing",
+    "worldbuilding",
+    "manuscripts"
+  ],
+  "tools": [
+    {
+      "name": "get_writer_capabilities",
+      "description": "Check Quarry access, supported entry types and save boundaries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_writer_worlds",
+      "description": "List your owned worlds to select a manuscript or destination.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "pattern": "^[\\s\\S]{0,350}$"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_writer_content",
+      "description": "Find manuscripts, worldbuilding entries, and supporting content in a world by query or content_type. For links, set kind: relationship and leave content_type unset. Search the meaning or either entry title, or omit query to browse. Results include the link ID, both linked entry IDs and titles, and revision. Follow next_cursor for more.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "world_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "cursor": {
+            "type": "string",
+            "pattern": "^[\\s\\S]{0,350}$"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "query": {
+            "type": "string",
+            "pattern": "^[\\s\\S]{1,300}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "world",
+              "book",
+              "chapter",
+              "scene",
+              "short_story",
+              "entry",
+              "relationship"
+            ]
+          },
+          "content_type": {
+            "type": "string",
+            "enum": [
+              "note",
+              "character",
+              "location",
+              "faction",
+              "magic-system",
+              "species",
+              "lineage",
+              "economy",
+              "celestial-body",
+              "region",
+              "geographic-feature",
+              "religion",
+              "deity",
+              "language",
+              "cosmic-region",
+              "spell",
+              "tradition",
+              "law",
+              "event",
+              "artifact",
+              "legend",
+              "creature",
+              "material",
+              "disease",
+              "technology",
+              "organization",
+              "vehicle",
+              "culture",
+              "flora",
+              "profession",
+              "era",
+              "food-drink",
+              "government",
+              "calendar",
+              "plane",
+              "work",
+              "game",
+              "attire",
+              "phenomenon",
+              "todo-list",
+              "mood-board",
+              "research-source",
+              "interactive-story"
+            ]
+          }
+        },
+        "required": [
+          "world_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_writer_content",
+      "description": "Read a record by ID. Use kind: entry for worldbuilding entries and supporting content. Eligible entries include paginated links to other entries. Use kind: relationship to read one link and its current revision. For interactive stories, page with story_section, use story_scene_id for prose, or set story_section: choice_rules with the exact story_choice_id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "world",
+              "book",
+              "chapter",
+              "scene",
+              "short_story",
+              "entry",
+              "relationship"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "cursor": {
+            "type": "string",
+            "pattern": "^[\\s\\S]{0,350}$"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "text_cursor": {
+            "type": "string",
+            "pattern": "^[\\s\\S]{0,350}$"
+          },
+          "text_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "current",
+              "saved"
+            ]
+          },
+          "story_section": {
+            "type": "string",
+            "enum": [
+              "scenes",
+              "choices",
+              "resources",
+              "choice_rules"
+            ]
+          },
+          "story_scene_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+          },
+          "story_choice_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_writer_entry_types",
+      "description": "Discover supported worldbuilding types and their visible detail fields before writing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "enum": [
+              "note",
+              "character",
+              "location",
+              "faction",
+              "magic-system",
+              "species",
+              "lineage",
+              "economy",
+              "celestial-body",
+              "region",
+              "geographic-feature",
+              "religion",
+              "deity",
+              "language",
+              "cosmic-region",
+              "spell",
+              "tradition",
+              "law",
+              "event",
+              "artifact",
+              "legend",
+              "creature",
+              "material",
+              "disease",
+              "technology",
+              "organization",
+              "vehicle",
+              "culture",
+              "flora",
+              "profession",
+              "era",
+              "food-drink",
+              "government",
+              "calendar",
+              "plane",
+              "work",
+              "game",
+              "attire",
+              "phenomenon"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_writer_world",
+      "description": "Create a private world for organizing lore.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "^[\\s\\S]{1,100}$"
+          }
+        },
+        "required": [
+          "operation_id",
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_writer_entries",
+      "description": "Create up to eight entries in one world. Use tasks for to-do lists, cards for mood boards, and url or text notes for research sources. Create a blank interactive story or supply starter scenes and choices in story.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "world_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "entries": {
+            "minItems": 1,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "pattern": "^[\\s\\S]{1,200}$"
+                },
+                "aliases": {
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[\\s\\S]{1,200}$"
+                  }
+                },
+                "fields": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[\\s\\S]{0,80}$"
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "^[\\s\\S]{0,2000}$"
+                  }
+                },
+                "content_type": {
+                  "type": "string",
+                  "enum": [
+                    "note",
+                    "character",
+                    "location",
+                    "faction",
+                    "magic-system",
+                    "species",
+                    "lineage",
+                    "economy",
+                    "celestial-body",
+                    "region",
+                    "geographic-feature",
+                    "religion",
+                    "deity",
+                    "language",
+                    "cosmic-region",
+                    "spell",
+                    "tradition",
+                    "law",
+                    "event",
+                    "artifact",
+                    "legend",
+                    "creature",
+                    "material",
+                    "disease",
+                    "technology",
+                    "organization",
+                    "vehicle",
+                    "culture",
+                    "flora",
+                    "profession",
+                    "era",
+                    "food-drink",
+                    "government",
+                    "calendar",
+                    "plane",
+                    "work",
+                    "game",
+                    "attire",
+                    "phenomenon",
+                    "todo-list",
+                    "mood-board",
+                    "research-source",
+                    "interactive-story"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "pattern": "^[\\s\\S]{0,120000}$"
+                },
+                "tasks": {
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "pattern": "^[\\s\\S]{1,500}$"
+                      },
+                      "priority": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "low",
+                          "medium",
+                          "high"
+                        ]
+                      },
+                      "due_date": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      }
+                    },
+                    "required": [
+                      "label"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "cards": {
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "text"
+                          },
+                          "text": {
+                            "type": "string",
+                            "pattern": "^[\\s\\S]{1,2000}$"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "source"
+                          },
+                          "item_id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "caption": {
+                            "type": "string",
+                            "pattern": "^[\\s\\S]{0,2000}$"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "item_id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^[\\s\\S]{1,2048}$"
+                },
+                "story": {
+                  "type": "object",
+                  "properties": {
+                    "start_scene_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                    },
+                    "scenes": {
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          },
+                          "title": {
+                            "type": "string",
+                            "pattern": "^[\\s\\S]{1,200}$"
+                          },
+                          "text": {
+                            "type": "string",
+                            "pattern": "^[\\s\\S]{0,20000}$"
+                          },
+                          "ending": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "choices": {
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          },
+                          "from_scene_id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          },
+                          "to_scene_id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "pattern": "^[\\s\\S]{1,1000}$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "from_scene_id",
+                          "to_scene_id",
+                          "label"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "scenes",
+                    "choices"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "title",
+                "content_type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "operation_id",
+          "world_id",
+          "entries"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_writer_entries",
+      "description": "Patch up to eight entries by ID and revision. Rename supporting content and use story_edits for targeted interactive story changes. Preview replacements of existing prose, including story scene text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "world_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "risk": {
+            "type": "object",
+            "properties": {
+              "preview": {
+                "type": "boolean"
+              },
+              "preview_token": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "entries": {
+            "minItems": 1,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "pattern": "^[\\s\\S]{1,200}$"
+                },
+                "aliases": {
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[\\s\\S]{1,200}$"
+                  }
+                },
+                "fields": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[\\s\\S]{0,80}$"
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "^[\\s\\S]{0,2000}$"
+                  }
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "expected_revision": {
+                  "type": "string",
+                  "pattern": "^[\\s\\S]{1,200}$"
+                },
+                "prose": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "mode": {
+                          "type": "string",
+                          "const": "append"
+                        },
+                        "text": {
+                          "type": "string",
+                          "pattern": "^[\\s\\S]{0,120000}$"
+                        }
+                      },
+                      "required": [
+                        "mode",
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "mode": {
+                          "type": "string",
+                          "const": "replace_exact"
+                        },
+                        "match": {
+                          "type": "string",
+                          "pattern": "^[\\s\\S]{1,120000}$"
+                        },
+                        "text": {
+                          "type": "string",
+                          "pattern": "^[\\s\\S]{0,120000}$"
+                        }
+                      },
+                      "required": [
+                        "mode",
+                        "match",
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "mode": {
+                          "type": "string",
+                          "const": "full_replace"
+                        },
+                        "text": {
+                          "type": "string",
+                          "pattern": "^[\\s\\S]{0,120000}$"
+                        }
+                      },
+                      "required": [
+                        "mode",
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "story_edits": {
+                  "minItems": 1,
+                  "maxItems": 30,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "add_scene"
+                          },
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          },
+                          "title": {
+                            "type": "string",
+                            "pattern": "^[\\s\\S]{1,200}$"
+                          },
+                          "text": {
+                            "type": "string",
+                            "pattern": "^[\\s\\S]{0,20000}$"
+                          },
+                          "ending": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "id",
+                          "title"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "update_scene"
+                          },
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          },
+                          "title": {
+                            "type": "string",
+                            "pattern": "^[\\s\\S]{1,200}$"
+                          },
+                          "text": {
+                            "type": "string",
+                            "pattern": "^[\\s\\S]{0,20000}$"
+                          },
+                          "ending": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "add_choice"
+                          },
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          },
+                          "from_scene_id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          },
+                          "to_scene_id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "pattern": "^[\\s\\S]{1,1000}$"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "id",
+                          "from_scene_id",
+                          "to_scene_id",
+                          "label"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "update_choice"
+                          },
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          },
+                          "from_scene_id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          },
+                          "to_scene_id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "pattern": "^[\\s\\S]{1,1000}$"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "const": "set_start"
+                          },
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_:-]{1,100}$"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "expected_revision"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "operation_id",
+          "world_id",
+          "entries"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_writer_entry",
+      "description": "Preview and move an exact eligible entry to Recently Deleted. Check capabilities for supporting content types. Restore through Quarry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "world_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[\\s\\S]{1,200}$"
+          },
+          "risk": {
+            "type": "object",
+            "properties": {
+              "preview": {
+                "type": "boolean"
+              },
+              "preview_token": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "operation_id",
+          "world_id",
+          "id",
+          "expected_revision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_writer_relationship",
+      "description": "Create a simple link between two supported entries in the same world. Omit meaning unless the user supplies it. Confirm the saved link by naming the two entries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "world_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "source_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "ID of one entry to link."
+          },
+          "target_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "ID of the other entry to link."
+          },
+          "meaning": {
+            "type": "string",
+            "pattern": "^[\\s\\S]{1,1000}$",
+            "description": "The meaning supplied by the user for this link."
+          }
+        },
+        "required": [
+          "operation_id",
+          "world_id",
+          "source_id",
+          "target_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_writer_relationship",
+      "description": "Save the meaning supplied by the user on an existing link. Find the link with search_writer_content and kind: relationship or read either linked entry. Match the two entries, then use the link ID and its current revision as expected_revision.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "world_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[\\s\\S]{1,200}$"
+          },
+          "meaning": {
+            "type": "string",
+            "pattern": "^[\\s\\S]{1,1000}$",
+            "description": "The meaning supplied by the user for this link."
+          }
+        },
+        "required": [
+          "operation_id",
+          "world_id",
+          "id",
+          "expected_revision",
+          "meaning"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_writer_relationship",
+      "description": "Preview removal of an existing link and its Canvas connection, when present. Find the link with search_writer_content and kind: relationship or read either linked entry. Match the two entries, then use the link ID and current revision as expected_revision. Commit only with the preview token.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "world_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[\\s\\S]{1,200}$"
+          },
+          "risk": {
+            "type": "object",
+            "properties": {
+              "preview": {
+                "type": "boolean"
+              },
+              "preview_token": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "operation_id",
+          "world_id",
+          "id",
+          "expected_revision"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
